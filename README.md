@@ -14,6 +14,8 @@
 ---
 <!-- LIANGSHUYUAN:BADGE:END -->
 
+简体中文 | [English](README.en.md)
+
 # ETF 折溢价套利扫描
 
 > 量枢院共创成果（编号：`JUL-30` · 作者：**王哲**）。
@@ -26,3 +28,14 @@
 ## 免责声明
 
 仅用于量化研究与方法验证，不构成任何投资建议。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：PandaData fund/ETF PCF baskets, constituent daily prices (`get_stock_daily`), and ETF secondary-market prices; pre-built sample stored in `etf-premium-scan-output/`.
+- **核心假设**：Stock-ETF constituent prices approximate creation/redemption basket value; bond, gold, and cross-border ETFs require additional underlying valuation feeds.
+- **关键参数**：Z-score lookback windows, minimum liquidity thresholds, impact cost coefficients, and cash-substitution risk caps in `etf-premium-scan/scripts/`.
+- **适用限制**：Daily/snapshot IOPV estimates cannot capture intraday auction latency, creation/redemption quota caps, or cross-market FX/holiday settlement lags.
+- **风险边界**：Wide ETF premiums/discounts often reflect genuine subscription limits, FX quotas, or illiquid constituents rather than riskless arbitrage; for research use only.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **王哲** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。

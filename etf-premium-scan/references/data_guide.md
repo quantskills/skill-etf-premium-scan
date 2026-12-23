@@ -15,7 +15,7 @@
 python scripts/probe_schema.py --date 20260528 --symbol 510300.SH
 ```
 
-并把实际返回字段映射到 `scripts/scan.py` 的 `FIELD_ALIASES`。A 股股票型 ETF 的成分券估值价由 `get_stock_daily` 补充；债券、黄金、跨境底层资产仍需后续接入对应估值源。
+并把实际返回字段映射到 `etf-premium-scan/scripts/scan.py` 的 `FIELD_ALIASES`。A 股股票型 ETF 的成分券估值价由 `get_stock_daily` 补充；债券、黄金、跨境底层资产仍需后续接入对应估值源。
 
 ## 必需逻辑字段
 

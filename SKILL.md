@@ -1,7 +1,45 @@
 ---
-name: etf-premium-scan-production
-description: 当需要读取 ETF 折溢价与可套利性扫描的生产结果或轻量审计样本时，使用此 skill。该 skill 只读取已生成的 Parquet 结果，不在调用时重新拉取接口或重新计算 IOPV。
-tags: [quant, etf, premium-discount, production]
+name: skill-etf-premium-scan
+description: Scan A-share ETF premium/discount spreads, self-computed IOPV, cash-substitution/suspension risks, impact costs, and historical z-scores, or query pre-exported Parquet outputs. Use when evaluating ETF premium/discount arbitrageability.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-etf-premium-scan
+  repository_url: https://github.com/quantskills/skill-etf-premium-scan
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / 王哲
+  catalog:
+    category: "03"
+    subcategory: 03.etf-fund-index
+  workflow:
+    primary_stage: factor-screening
+    workflow_stages:
+    - data-ingestion
+    - factor-screening
+    - backtesting
+    - monitoring
+  tags:
+  - etf
+  - iopv
+  - premium-discount
+  - arbitrage
+  - a-share
+  requires: []
+  summary_zh: 计算并扫描 A 股 ETF 折溢价、自算 IOPV、现金替代/停牌与冲击成本，并提供预生成结果查询。
+  summary_en: Scans A-share ETF premiums/discounts, self-computed IOPV, suspension/cash-substitution risks, and historical z-scores with Parquet outputs.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # ETF 折溢价扫描生产结果样本
@@ -11,7 +49,7 @@ tags: [quant, etf, premium-discount, production]
 - 样本说明：`etf-premium-scan-output/README.md`
 - 完整成分风险与分日 parts 未随轻量包内置，需从外部生产存储读取或用开发 skill 重新生成。
 - 完整生产更新频率：每日收盘后
-- 生成方式：由开发 skill `etf-premium-scan` 的 `scripts/export_production.py` 生成
+- 生成方式：由开发 skill `etf-premium-scan` 的 `etf-premium-scan/scripts/export_production.py` 生成
 
 ## 主结果字段
 | 字段 | 说明 |
@@ -66,5 +104,16 @@ python scripts/validate_light_package.py
 - 不允许把跨境 ETF 与境内 ETF 用同一裸折溢价阈值比较。
 
 ## 关联资源
-- 开发 skill：[`etf-premium-scan`](../etf-premium-scan/SKILL.md)
-- 数据口径：[`references/data_guide.md`](../etf-premium-scan/references/data_guide.md)
+- 开发 skill：[`etf-premium-scan`](etf-premium-scan/SKILL.md)
+- 数据口径：[`etf-premium-scan/references/data_guide.md`](etf-premium-scan/references/data_guide.md)
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：PandaData fund/ETF PCF baskets, constituent daily prices (`get_stock_daily`), and ETF secondary-market prices; pre-built sample stored in `etf-premium-scan-output/`.
+- **核心假设**：Stock-ETF constituent prices approximate creation/redemption basket value; bond, gold, and cross-border ETFs require additional underlying valuation feeds.
+- **关键参数**：Z-score lookback windows, minimum liquidity thresholds, impact cost coefficients, and cash-substitution risk caps in `etf-premium-scan/scripts/`.
+- **适用限制**：Daily/snapshot IOPV estimates cannot capture intraday auction latency, creation/redemption quota caps, or cross-market FX/holiday settlement lags.
+- **风险边界**：Wide ETF premiums/discounts often reflect genuine subscription limits, FX quotas, or illiquid constituents rather than riskless arbitrage; for research use only.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **王哲** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
